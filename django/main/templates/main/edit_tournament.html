@@ -1,0 +1,52 @@
+{% extends 'main/base.html' %}
+
+
+{% block content %}
+<nav class="navbar">
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'tournaments' %}" class="active">Tournaments</a></li>
+        <li><a href="{% url 'register' %}">Register</a></li>
+        <li><a href="{% url 'login' %}">Login</a></li>
+    </ul>
+</nav>
+
+<div class="main">
+    <div>
+        <h1>Django Tournaments!</h1>
+        <p>This is the tournaments page!</p>
+    </div>
+    {% if name %}
+    <h1 class="name">{{username}}</h1>
+    {% else %}
+    <h1 class="name">Guest</h1>
+    {% endif %}
+</div>
+
+<form method="post" class="game-form">
+    {% csrf_token %}
+
+    {% for field in form %}
+    <div class="game-field" style="justify-content: center">
+        <label class="game-field-title" for="{{ field.id_for_label }}">
+            {{ field.label }}
+        </label>
+        <div class="game-field-input">
+            {{ field }}
+        </div>
+        {% if field.help_text %}
+        <p class="text-sm text-gray-500">{{ field.help_text }}</p>
+        {% endif %}
+        {% for error in field.errors %}
+        <p class="text-red-500 text-xs mt-1">{{ error }}</p>
+        {% endfor %}
+    </div>
+    {% endfor %}
+
+    <button type="submit" class="add-game-btn">EDIT</button>
+
+    {% if error %}
+    <p>{{ error }}</p>
+    {% endif %}
+</form>
+{% endblock %}

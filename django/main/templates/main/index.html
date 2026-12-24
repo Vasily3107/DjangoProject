@@ -1,0 +1,47 @@
+{% extends 'main/base.html' %}
+
+
+{% block content %}
+<nav class="navbar">
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}" class="active">Home</a></li>
+
+        <li><a href="{% url 'tournaments' %}">Tournaments</a></li>
+
+        {% if role == 'ADMIN' %}
+        <li><a href="{% url 'add_tournament' %}">Create Tournament</a></li>
+        {% endif %}
+
+        {% if username %}
+        <li><a href="{% url 'profile' %}">Profile</a></li>
+        <li><a href="{% url 'log_out' %}">Log Out</a></li>
+        {% else %}
+        <li><a href="{% url 'register' %}">Register</a></li>
+        <li><a href="{% url 'login' %}">Login</a></li>
+        {% endif %}
+    </ul>
+</nav>
+
+<div class="main">
+    <div>
+        <h1>Django Tournaments!</h1>
+        <p>This is the home page!</p>
+    </div>
+    {% if username %}
+    <h1 class="name">{{username}}</h1>
+    {% else %}
+    <h1 class="name">Guest</h1>
+    {% endif %}
+</div>
+
+<div class="content">
+    <h1>Welcome</h1>
+    <h1>to</h1>
+    <h1>Django</h1>
+    <h1>Tournaments</h1>
+</div>
+
+<div class="main_action">
+    <a href="{% url 'tournaments' %}">Go To Tournaments</a>
+</div>
+{% endblock %}

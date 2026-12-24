@@ -1,0 +1,63 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<nav class="navbar">
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+
+        <li><a href="{% url 'tournaments' %}">Tournaments</a></li>
+
+        {% if role == 'ADMIN' %}
+        <li><a href="{% url 'add_tournament' %}">Create Tournament</a></li>
+        {% endif %}
+
+        {% if not username %}
+        <li><a href="{% url 'register' %}">Register</a></li>
+        <li><a href="{% url 'login' %}">Login</a></li>
+        {% else %}
+        <li><a href="{% url 'profile' %}" class="active">Profile</a></li>
+        <li><a href="{% url 'log_out' %}">Log Out</a></li>
+        {% endif %}
+    </ul>
+</nav>
+
+<div class="main">
+    <div>
+        <h1>Django Tournaments!</h1>
+        <p>This is the profile page!</p>
+    </div>
+    {% if username %}
+    <h1 class="name">{{username}}</h1>
+    {% else %}
+    <h1 class="name">Guest</h1>
+    {% endif %}
+</div>
+
+<main class="container">
+    <h1 class="page-title">PROFILE</h1>
+
+    <h1 class="page-title">{{ username }}</h1>
+    <h1 class="page-title">{{ email }}</h1>
+
+    <!-- The Product Grid Container -->
+    <section class="product-grid">
+        {% for item in items %}
+        <article class="product-card">
+            <div class="product-info">
+                <h1 class="item-title">{{ item.name }}</h1>
+                <p class="item-description">STATUS: {{ item.status }}</p>
+                {% if item.status == 'ACTIVE' %}
+                <a href="{% url 'cancel_reg' id=item.id %}" class="add-to-cart-btn-del">
+                    CANCELL
+                </a>
+                {% endif %}
+            </div>
+        </article>
+        {% empty %}
+        <div>
+            <h2>No registrations yet</h2>
+        </div>
+        {% endfor %}
+    </section>
+</main>
+{% endblock %}
